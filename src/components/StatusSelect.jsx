@@ -23,6 +23,7 @@ function StatusSelect({ book }) {
       value={item ? item.status : ''}
       onChange={handleChange}
       fullWidth
+      sx={{ maxWidth: 300 }}
     >
       <MenuItem value="">Nicio lista</MenuItem>
       {STATUSES.map((status) => (

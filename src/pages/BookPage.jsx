@@ -11,6 +11,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import BookCover from '../components/BookCover'
 import StatusMessage from '../components/StatusMessage'
 import StatusSelect from '../components/StatusSelect'
+import NoteForm from '../components/NoteForm'
 import { useLibrary } from '../context/LibraryContext'
 import { useFetch } from '../hooks/useFetch'
 import { buildWorkUrl, buildEditionsUrl, toWork, toEditions } from '../api'
@@ -19,7 +20,7 @@ function BookPage() {
   const { id } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
-  const { getItem } = useLibrary()
+  const { getItem, dispatch } = useLibrary()
   const savedItem = getItem(id)
   const bookFromList = location.state ? location.state.book : null
   const knownBook = bookFromList || (savedItem ? savedItem.book : null)
@@ -69,6 +70,17 @@ function BookPage() {
               {book.description || 'Nu exista o descriere pentru aceasta carte.'}
             </Typography>
             <StatusSelect book={bookModel} />
+            {savedItem ? (
+              <NoteForm
+                initialRating={savedItem.rating}
+                initialNote={savedItem.note}
+                onSave={(rating, note) => dispatch({ type: 'SET_REVIEW', id: id, rating: rating, note: note })}
+              />
+            ) : (
+              <Typography color="text.secondary">
+                Adauga cartea intr-o lista ca sa ii poti da o nota si sa scrii notite.
+              </Typography>
+            )}
             {book.subjects.length > 0 && (
               <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
                 {book.subjects.map((subject) => (
