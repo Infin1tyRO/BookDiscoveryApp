@@ -1,11 +1,12 @@
 import { useSearchParams } from 'react-router'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
+import Pagination from '@mui/material/Pagination'
 import SearchForm from '../components/SearchForm'
 import BookList from '../components/BookList'
 import StatusMessage from '../components/StatusMessage'
 import { useFetch } from '../hooks/useFetch'
-import { buildSearchUrl, toSearchResult, SEARCH_TYPES } from '../api'
+import { buildSearchUrl, toSearchResult, SEARCH_TYPES, PAGE_SIZE } from '../api'
 
 function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -20,6 +21,13 @@ function SearchPage() {
   const handleSearch = (text, newType) => {
     setSearchParams({ q: text, type: newType, page: 1 })
   }
+
+  const handlePageChange = (e, newPage) => {
+    setSearchParams({ q: query, type: type, page: newPage })
+    window.scrollTo(0, 0)
+  }
+
+  const pageCount = data ? Math.min(Math.ceil(data.total / PAGE_SIZE), 100) : 0
 
   return (
     <Stack spacing={3}>
@@ -45,6 +53,16 @@ function SearchPage() {
         <>
           <Typography color="text.secondary">{data.total} rezultate</Typography>
           <BookList books={data.books} />
+          {pageCount > 1 && (
+            <Pagination
+              count={pageCount}
+              page={page}
+              onChange={handlePageChange}
+              color="primary"
+              sx={{ alignSelf: 'center' }}
+              aria-label="Paginare rezultate"
+            />
+          )}
         </>
       )}
     </Stack>
