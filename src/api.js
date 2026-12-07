@@ -3,6 +3,12 @@ const COVERS_URL = 'https://covers.openlibrary.org/b/id'
 
 export const PAGE_SIZE = 12
 
+export const SEARCH_TYPES = [
+  { value: 'title', label: 'Titlu' },
+  { value: 'author', label: 'Autor' },
+  { value: 'subject', label: 'Subiect' },
+]
+
 export function buildSearchUrl(query, type, page) {
   const params = new URLSearchParams({
     [type]: query,
