@@ -7,7 +7,6 @@ export function useFetch(url, transform) {
 
   useEffect(() => {
     if (!url) {
-      setData(null)
       return
     }
 

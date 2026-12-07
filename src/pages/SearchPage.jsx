@@ -38,10 +38,10 @@ function SearchPage() {
       <StatusMessage
         loading={loading}
         error={error}
-        empty={data && data.books.length === 0}
+        empty={query && data && data.books.length === 0}
         emptyText="Nu am gasit nicio carte pentru aceasta cautare."
       />
-      {!loading && !error && data && data.books.length > 0 && (
+      {query && !loading && !error && data && data.books.length > 0 && (
         <>
           <Typography color="text.secondary">{data.total} rezultate</Typography>
           <BookList books={data.books} />
