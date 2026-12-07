@@ -28,8 +28,12 @@ function BookPage() {
   const work = useFetch(buildWorkUrl(id), toWork)
   const editions = useFetch(buildEditionsUrl(id), toEditions)
 
-  if (work.loading || work.error || !work.data) {
-    return <StatusMessage loading={work.loading || !work.data} error={work.error} />
+  if (work.error) {
+    return <StatusMessage error={work.error} />
+  }
+
+  if (work.loading || !work.data) {
+    return <StatusMessage loading />
   }
 
   const book = work.data
