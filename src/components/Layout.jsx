@@ -12,13 +12,13 @@ function Layout() {
       <AppBar position="static">
         <Toolbar component="nav" aria-label="Navigare principala">
           <MenuBookIcon sx={{ mr: 1 }} />
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" noWrap sx={{ flexGrow: 1, fontSize: { xs: '1rem', sm: '1.25rem' } }}>
             Book Discovery
           </Typography>
-          <Button color="inherit" component={Link} to="/">
+          <Button color="inherit" size="small" component={Link} to="/">
             Cautare
           </Button>
-          <Button color="inherit" component={Link} to="/my-books">
+          <Button color="inherit" size="small" component={Link} to="/my-books">
             Cartile mele
           </Button>
         </Toolbar>
