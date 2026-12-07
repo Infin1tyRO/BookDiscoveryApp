@@ -10,6 +10,8 @@ import ListItemText from '@mui/material/ListItemText'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import BookCover from '../components/BookCover'
 import StatusMessage from '../components/StatusMessage'
+import StatusSelect from '../components/StatusSelect'
+import { useLibrary } from '../context/LibraryContext'
 import { useFetch } from '../hooks/useFetch'
 import { buildWorkUrl, buildEditionsUrl, toWork, toEditions } from '../api'
 
@@ -17,7 +19,10 @@ function BookPage() {
   const { id } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
+  const { getItem } = useLibrary()
+  const savedItem = getItem(id)
   const bookFromList = location.state ? location.state.book : null
+  const knownBook = bookFromList || (savedItem ? savedItem.book : null)
 
   const work = useFetch(buildWorkUrl(id), toWork)
   const editions = useFetch(buildEditionsUrl(id), toEditions)
@@ -27,10 +32,18 @@ function BookPage() {
   }
 
   const book = work.data
-  const authors = bookFromList && bookFromList.authors.length > 0
-    ? bookFromList.authors.join(', ')
+  const authors = knownBook && knownBook.authors.length > 0
+    ? knownBook.authors.join(', ')
     : 'Autor necunoscut'
-  const year = bookFromList && bookFromList.year ? bookFromList.year : book.firstPublished
+  const year = knownBook && knownBook.year ? knownBook.year : book.firstPublished
+  const bookModel = knownBook || {
+    id: id,
+    title: book.title,
+    authors: [],
+    year: null,
+    coverId: book.coverId,
+    editionCount: editions.data ? editions.data.total : 0,
+  }
 
   return (
     <Stack spacing={3}>
@@ -55,6 +68,7 @@ function BookPage() {
             <Typography>
               {book.description || 'Nu exista o descriere pentru aceasta carte.'}
             </Typography>
+            <StatusSelect book={bookModel} />
             {book.subjects.length > 0 && (
               <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
                 {book.subjects.map((subject) => (
